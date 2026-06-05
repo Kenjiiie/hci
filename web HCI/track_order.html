@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - PawonKoe Tika Kue</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="purchase.css">
+    <link rel="stylesheet" href="track_order.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="menu/logo.png" alt="PawonKoe Tika Kue">
+                <span class="brand-name">PawonKoeTikaKue</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="asin.html">Products</a></li>
+                <li><a href="customCake.html">Custom Cake</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="cart.html">🛒 Cart</a></li>
+                <li id="auth-section"><a href="profile.html">👤 Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <h1 class="my-account-title">My purchase</h1>
+    </section>
+
+    <div class="profile-container">
+        <aside class="sidebar">
+            <div class="user-info">
+                <img src="menu/stella-avatar.png" alt="User" class="main-avatar" id="sidebar-avatar">
+                <h3 id="sidebar-name">Stella</h3>
+            </div>
+            <button class="btn-settings-figma">SETTINGS</button>
+            <nav class="sidebar-menu">
+                <a href="profile.html" class="menu-item">👤 My Account <span>&rsaquo;</span></a>
+                <a href="purchase.html" class="menu-item active">📦 My Purchase <span>&rsaquo;</span></a>
+                <a href="favourites.html" class="menu-item">❤️ My Favourites <span>&rsaquo;</span></a>
+            </nav>
+        </aside>
+
+        <section class="profile-content">
+            <div class="track-container">
+                <div class="track-header">
+                    <button class="back-btn" onclick="window.location.href='purchase.html'">‹</button>
+                    <div style="text-align: right; font-family: 'Poppins';">
+                        <span style="font-size: 20px; vertical-align: middle;">🚚</span>
+                        <span id="track-order-id" style="font-weight: bold; font-size: 16px; color: #435334;">#ORD-1005</span>
+                    </div>
+                </div>
+
+                <!-- Live Map Mockup Simulation -->
+                <div class="map-box">
+                    <div class="map-road-line"></div>
+                    
+                    <!-- Toko -->
+                    <div class="map-pin pin-shop">
+                        <div class="popup-label">PawonKoeTikaKue<br><span style="font-weight:normal; font-size:9px;">Jl. Plaosan Timur</span></div>
+                        <span class="icon-marker">🏪</span>
+                    </div>
+
+                    <!-- Kurir Bergerak -->
+                    <div class="map-pin pin-courier">
+                        <div class="popup-label courier-label">8 menit lagi</div>
+                        <span class="icon-marker" style="transform: scaleX(-1); display:inline-block;">🛵</span>
+                    </div>
+
+                    <!-- Rumah User -->
+                    <div class="map-pin pin-destination">
+                        <div class="popup-label">Lokasi Tujuan<br><span style="font-weight:normal; font-size:9px;">BINUS Malang</span></div>
+                        <span class="icon-marker">📍</span>
+                    </div>
+                </div>
+
+                <!-- Progress Line Timeline Status -->
+                <div class="status-timeline">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-line-progress"></div>
+
+                    <div class="step active">
+                        <div class="step-icon">✓</div>
+                        <div class="step-title">Pesanan Diterima</div>
+                        <div class="step-time">10:00 WIB</div>
+                    </div>
+                    <div class="step active">
+                        <div class="step-icon">✓</div>
+                        <div class="step-title">Sedang Diproses</div>
+                        <div class="step-time">10:02 WIB</div>
+                    </div>
+                    <div class="step current">
+                        <div class="step-icon">🛵</div>
+                        <div class="step-title">Dalam Pengiriman</div>
+                        <div class="step-time">10:10 WIB</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">📦</div>
+                        <div class="step-title">Pesanan Tiba</div>
+                        <div class="step-time">Est. 10:40</div>
+                    </div>
+                </div>
+
+                <!-- Detil Alamat Penerima -->
+                <div class="address-section">
+                    <h4>Delivery Address</h4>
+                    <p style="font-weight: 600; color: #333;" id="receiver-name">Stella (+62) 823 3514 4085</p>
+                    <p style="color: #666; font-size: 13px;">BINUS Malang, Jl. Mansion Valley No.8-22, Malang</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ambil Order ID dari URL Parameter jika ada
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('id');
+            if (orderId) {
+                document.getElementById('track-order-id').innerText = '#' + orderId;
+            }
+
+            // Sync user data profile ke sidebar
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user) {
+                if(document.getElementById('sidebar-name')) document.getElementById('sidebar-name').innerText = user.name;
+                if(document.getElementById('receiver-name')) document.getElementById('receiver-name').innerHTML = `${user.name} (+62) 823 3514 4085`;
+                if(document.getElementById('sidebar-avatar')) document.getElementById('sidebar-avatar').src = user.profilePic || "menu/stella-avatar.png";
+            }
+        });
+    </script>
+</body>
+</html>

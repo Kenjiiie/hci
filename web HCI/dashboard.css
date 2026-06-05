@@ -1,0 +1,356 @@
+:root {
+    --primary-green: #6b7e55;
+    --light-beige: #fdf5e6;
+    --dark-text: #4a4a4a;
+}
+
+/* Reset & Font Setup */
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background-color: #fcf8f1; /* Warna krem sesuai figma */
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Gunakan padding 20px atas-bawah, dan 5% kiri-kanan agar logo tidak terlalu mepet */
+    padding: 20px 5%; 
+    background-color: #F9F3EE; /* Warna background krem sesuai figma */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.logo {
+    display: flex;
+    align-items: center; /* Membuat logo dan teks sejajar vertikal */
+    gap: 12px; /* Jarak antara gambar logo dan tulisan */
+}
+
+.logo img {
+    height: 45px; /* Sesuaikan dengan ukuran di Figma */
+    width: auto;
+}
+
+.brand-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px; /* Sesuaikan ukuran agar pas di navbar */
+    color:#543A1A; 
+    font-weight: 600;
+    white-space: nowrap; /* Agar teks tidak turun ke bawah */
+}
+
+/* Pastikan navbar tetap rapi */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: #F9F3EE; 
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px; /* Jarak antar menu */
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #435334; /* Warna hijau tua khas brand */
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Indikator aktif pada menu Home */
+.nav-links a.active {
+    border-bottom: 2px solid #6B8E4E;
+    padding-bottom: 5px;
+}
+
+/* Hero Section Styling */
+.hero {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background-image: url('menu/bg_dashboard.jpeg'); 
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-title {
+    font-size: 48px;
+    color: #5d7c50; /* Warna hijau gelap */
+    line-height: 1.2;
+}
+
+/* Bagian Tulisan Kue Basah */
+.kue-basah-font {
+    font-family: 'Dancing Script', cursive;
+    font-size: 60px;
+    color: #5d7c50; /* Hijau yang lebih cerah */
+    font-weight: 600;
+}
+
+.made-fresh {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Button Styling */
+.hero-btns {
+    margin-top: 30px;
+}
+
+.btn-primary {
+    background-color: #5d7c50;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background-color: white;
+    color: #5d7c50;
+    border: 2px solid #5d7c50;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/* Categories */
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    padding: 20px;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+/* Product Grid */
+.best-seller {
+    text-align: center;
+    padding: 40px 10%;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px; 
+}
+
+.product-card {
+    max-width: 250px; 
+    margin: 0 auto;   
+    background: #fff;
+    padding: 10px;
+    border-radius: 12px;
+}
+.product-card img {
+    width: 100%;
+    border-radius: 5px;
+}
+.product-image-wrapper {
+    position: relative; /* Kunci utama: Ikon akan mengacu pada box ini */
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Biar gambar selalu kotak */
+}
+
+.product-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Foto tidak gepeng */
+    display: block;
+}
+
+/* Styling Ikon Love (Warna Pink/Merah sesuai desain) */
+.favorite-heart {
+    position: absolute;
+    top: 8px;   /* Jarak dari atas gambar */
+    right: 8px; /* Jarak dari kanan gambar */
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.9); /* Lingkaran putih transparan */
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: 0.2s;
+}
+
+.favorite-heart svg {
+    width: 16px;
+    color: #ff6b81; /* Warna pink favorit */
+}
+
+.favorite-heart:hover {
+    transform: scale(1.15);
+    background: #fff;
+}
+
+.add-to-cart {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Promo Banner */
+/* Container Utama */
+.promo-banner {
+    position: relative;
+    width: 100%;
+    max-width: 1000px; /* Sesuaikan dengan lebar dashboard Anda */
+    height: 160px; /* Tinggi yang pas agar tidak terlalu besar */
+    margin: 30px auto;
+    border-radius: 0; /* Sesuai gambar, banner ini mentok kotak */
+    background-image: url('menu/bg_promo.jpeg'); /* Gunakan gambar floral Anda */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Penting agar gambar pastel yang keluar terpotong rapi */
+}
+
+/* Gambar Pastel (Mentok Kiri) */
+.pastel-img {
+    position: absolute;
+    left: -20px; /* Membuat gambar "mentok" dan sedikit terpotong di kiri */
+    bottom: -40px; /* Mengatur posisi ke bawah agar menempel dasar */
+    height: 170%; /* Ukuran diperbesar agar terlihat menonjol dari banner */
+    transform: rotate(-5deg); /* Sedikit miring sesuai estetika desain */
+    filter: drop-shadow(5px 5px 15px rgba(0,0,0,0.2));
+    z-index: 1;
+}
+
+/* Area Teks di Tengah */
+.promo-content {
+    text-align: center;
+    z-index: 2;
+    padding-left: 100px; /* Memberi ruang agar teks tidak tertutup gambar */
+}
+
+.font-title {
+    /* Gunakan font latin/cursive jika sudah ada, atau 'Dancing Script' dari Google Fonts */
+    font-family: 'Dancing Script', cursive; 
+    font-size: 36px;
+    color: #4a5d33; /* Hijau tua khas PawonKoe */
+    margin: 0 0 15px 0;
+    font-weight: normal;
+}
+
+/* Tombol Promo (Capsule Shape) */
+.promo-button {
+    display: inline-block;
+    background-color: #6b7e55; /* Warna hijau tombol PawonKoe */
+    color: white;
+    padding: 10px 35px;
+    border-radius: 50px; /* Bentuk lonjong sempurna */
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+/* Footer */
+.font-title_testimonial {
+   font-family: 'Dancing Script', cursive; 
+    font-size: 36px;
+    color: #543A1A; /* Warna coklat tua khas PawonKoe */
+    margin: 0 0 15px 0;
+    font-weight: normal;
+    text-align: center;
+    z-index: 2;
+    padding-left: 100px;
+
+}
+/* Styling untuk bagian testimoni */
+.testimonials {
+    padding: 100px 0;
+    text-align: center;
+    background-color: #fcf8f1; /* Warna latar belakang krem pucat */
+}
+
+.testi-card {
+    display: inline-flex;
+    align-items: center;
+    background-color: #fff; /* Warna latar belakang kartu putih */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Efek bayangan */
+}
+
+.user-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-right: 30px;
+}
+
+.testi-content {
+    text-align: left;
+}
+
+.testi-content p {
+    font-size: 18px;
+    color: #435334; /* Warna teks hijau tua */
+    margin-bottom: 10px;
+}
+
+.testi-content small {
+    font-size: 14px;
+    color: #435334; /* Warna teks hijau tua */
+    font-weight: bold;
+}
+
+.stars {
+    font-size: 24px;
+    color: #f7b731; /* Warna bintang kuning */
+    margin-top: 10px;
+}
+
+/* Styling untuk bagian pagination */
+.pagination {
+    margin-top: 50px;
+}
+
+.pagination a {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #fff; /* Warna latar belakang tombol putih */
+    color: #435334; /* Warna teks hijau tua */
+    text-decoration: none;
+    border-radius: 5px;
+    margin: 0 5px;
+    font-weight: bold;
+}
+
+.pagination a.active {
+    background-color: #435334; /* Warna latar belakang tombol aktif hijau tua */
+    color: #fff; /* Warna teks tombol aktif putih */
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+}
+
+.footer-links a {
+    margin: 0 10px;
+    color: var(--dark-text);
+    text-decoration: none;
+}

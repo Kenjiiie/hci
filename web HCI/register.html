@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PawonKoe Tika Kue</title>
+    <link rel="stylesheet" href="login.css">    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="logo-container">
+                <img src="menu/logo.png" alt="Logo PawonKoe" class="auth-logo">
+            </div>
+            
+            <h2>Create An Account</h2>
+            <p class="subtitle">Join us and enjoy delicious Indonesian pastries</p>
+
+        <form id="registerForm">
+                <div class="input-group">
+                    <label>Name</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="password-wrapper">
+                    <input type="password" id="password" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <div class="password-wrapper">
+                    <input type="confirm-password" id="confirm-password" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Alamat Lengkap</label>
+                    <textarea id="reg-address" required placeholder="Contoh: Jl. Mansion Valley No.8, Malang"></textarea>
+</div>
+                <button type="submit" class="btn-login">Create Account</button>
+            </form>              
+        </div>
+    </div>
+  <script>document.getElementById('registerForm').addEventListener('submit', function(event) {
+    event.preventDefault(); 
+    
+    // Ambil data dari form
+    const name = document.querySelector('input[type="text"]').value;
+    const email = document.querySelector('input[type="email"]').value;
+    const address = document.getElementById('reg-address').value;
+
+    // Simpan data user ke localStorage dengan foto default
+    const userProfile = {
+        name: name,
+        email: email,
+        phone: "+62...", // Default atau ambil dari input jika ada
+        address: address,
+        profilePic: "menu/stella-avatar.png" // Foto default awal
+    };
+    
+    localStorage.setItem('currentUser', JSON.stringify(userProfile));
+
+    alert("Registrasi Berhasil!");
+    window.location.href = "profile.html"; // Langsung arahkan ke profil
+});
+</script>
+
+</body>
+</html>

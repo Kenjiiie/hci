@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - PawonKoe Tika Kue</title>
+    <link rel="stylesheet" href="product.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="menu/logo.png" alt="PawonKoe Tika Kue">
+                <span class="brand-name">PawonKoeTikaKue</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="homepage.html" >Home</a></li>
+                <li><a href="asin.html" >Products</a></li>
+                <li><a href="customCake.html">Custom Cake</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="cart.html" class="active">🛒 Cart</a></li>
+                <li id="auth-section"><a href="login.html">👤 Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero-section">
+        <h1 class="font-title">Shopping Cart</h1>
+    </section>
+<main class="max-w-6xl mx-auto mt-10 p-10 bg-white rounded-[40px] shadow-sm mb-20">
+    <div class="mb-8">
+        <h1 class="text-4xl font-serif text-[#543A1A] font-bold">My Cart</h1>
+        <p id="item-count" class="text-gray-500">0 Products in Your Cart</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
+        <div class="lg:col-span-2 border border-[#E5E1DA] rounded-3xl p-6">
+            <div id="cart-items-list" class="space-y-8"></div>
+            <div class="mt-10 flex justify-between items-center border-t pt-4">
+                <button onclick="clearCart()" class="text-sm text-gray-500 hover:text-red-500 underline">Remove all from cart</button>
+                <div class="text-right">
+                    <span class="text-gray-600 font-medium">Total: </span>
+                    <span id="subtotal-bottom" class="font-bold text-xl text-[#543A1A]">Rp 0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-[#FDF8F3] p-6 rounded-3xl border border-[#E5E1DA] shadow-sm space-y-6">
+            <h2 class="text-xl font-bold text-[#543A1A]">Order Summary</h2>
+            
+            <div class="space-y-3">
+                <label id="btn-delivery" class="flex items-center p-4 rounded-full cursor-pointer transition-all border-2">
+                    <input type="radio" name="delivery_type" value="delivery" class="hidden" onclick="toggleAddress(true)" checked>
+                    <div class="flex items-center w-full">
+                        <div class="icon-box p-2 rounded-lg mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 011 1v2.5a1.5 1.5 0 01-3 0V17a1 1 0 011-1h2zm11-1h-6V7a1 1 0 011-1h3.5l1.5 2v7zm-2 0a1 1 0 00-1 1v2.5a1.5 1.5 0 01-3 0V17a1 1 0 011-1h2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Delivery</p>
+                            <p class="text-[10px] opacity-80">Pesanan akan diantar ke alamatmu</p>
+                        </div>
+                    </div>
+                </label>
+
+                <div id="address-section" class="mt-2 p-4 bg-[#E9F0D8] rounded-2xl border border-[#D0DDB4] hidden">
+                    <p class="text-[#5B6D41] font-bold text-xs">Alamat</p>
+                    <input type="text" id="customer-address" class="w-full bg-transparent border-b border-[#839466] text-[10px] py-1 text-[#839466] italic focus:outline-none" value="BINUS Malang, Jl. Mansion Valley No.8-22, Malang">
+                </div>
+
+                <label id="btn-takeaway" class="flex items-center p-4 rounded-full border-2 border-[#A65D46] text-[#A65D46] cursor-pointer transition-all">
+                    <input type="radio" name="delivery_type" value="takeaway" class="hidden" onclick="toggleAddress(false)">
+                    <div class="flex items-center w-full">
+                        <div class="p-2 mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Take Away</p>
+                            <p class="text-[10px] opacity-80">Ambil pesanan di toko</p>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-gray-200 text-[#543A1A]">
+                <div class="flex justify-between text-sm italic"><span>Subtotal</span> <span id="subtotal">Rp 0</span></div>
+                <div class="flex justify-between text-sm italic">
+                    <span>Biaya delivery <span id="distance-info" class="text-[10px] text-[#839466] font-bold hidden">(<span id="km-display">0</span> km)</span></span> 
+                    <span id="shipping-cost">-</span>
+                </div>
+                <div class="flex justify-between font-bold text-xl border-t pt-4 mt-2">
+                    <span>Total</span> <span id="total-price">Rp 0</span>
+                </div>
+            </div>
+
+            <div id="payment-step" class="hidden space-y-4 pt-6 border-t border-gray-200">
+    <p class="text-[#543A1A] font-bold text-lg">Payment Method</p>
+    
+    <div class="relative flex items-center w-full h-[80px] p-2 border-2 border-[#839466] rounded-[50px] bg-white overflow-hidden">
+        
+        <button onclick="selectPayment('cash')" type="button" class="relative z-20 flex-1 flex items-center justify-center gap-2 h-full bg-transparent focus:outline-none">
+            <img src="menu/cash.png" class="h-5"> 
+            <span class="font-bold text-sm text-[#543A1A]">CASH</span>
+        </button>
+
+        <button onclick="selectPayment('qris')" type="button" class="relative z-20 flex-1 flex items-center justify-center h-full bg-transparent focus:outline-none">
+            <img src="menu/qris.png" class="w-20">
+        </button>
+
+        <div id="payment-slider" class="absolute top-1 left-1 bottom-1 w-[calc(50%-4px)] bg-[#E9F0D8] rounded-[40px] transition-all duration-300 opacity-0 z-10"></div>
+    </div>
+
+    <div id="qris-area" class="hidden text-center py-4">
+        <img src="menu/qris-payment.png" class="w-40 mx-auto rounded-lg shadow-sm">
+    </div>
+    <p id="cash-note" class="hidden text-xs text-[#A65D46] italic text-center">*Bayar saat kurir sampai di alamat Anda</p>
+
+    <button onclick="processOrder()" class="w-full py-3 rounded-[20px] bg-[#839466] text-white font-bold text-xl shadow-md hover:bg-[#6d7b54] transition-all mt-4">
+    Apply Order
+</button>
+</div>
+
+            <button id="btn-checkout" onclick="goToPayment()" class="w-full py-4 rounded-2xl bg-[#839466] text-white font-bold text-lg shadow-lg hover:bg-[#6d7b54] transition-all">
+                Checkout
+            </button>
+        </div>
+    </div>
+</main>
+<script>
+// --- GLOBAL VARIABLES ---
+let deliveryFee = 0;
+const ratePerKm = 1000; // Tarif Rp 1.000 per km
+
+// 1. Fungsi Utama: Load Keranjang & Hitung Subtotal
+function loadCart() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const container = document.getElementById('cart-items-list');
+    const itemCount = document.getElementById('item-count');
+    
+    container.innerHTML = '';
+    itemCount.innerText = `${cart.length} Products in Your Cart`;
+
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        container.innerHTML += `
+            <div class="flex items-center justify-between border-b border-gray-100 pb-6 last:border-0">
+                <div class="flex items-center space-x-4">
+                    <img src="${item.img}" class="w-24 h-24 rounded-2xl object-cover shadow-sm">
+                    <div>
+                        <h3 class="font-bold text-lg text-[#543A1A]">${item.name}</h3>
+                        <p class="text-xs text-gray-500 italic">Rp ${item.price.toLocaleString()} / porsi</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-end space-y-4">
+                    <span class="font-bold text-lg text-[#543A1A]">Rp ${itemTotal.toLocaleString()}</span>
+                    <div class="flex items-center space-x-3">
+                        <div class="flex items-center border border-[#839466] rounded-xl overflow-hidden bg-white">
+                            <button onclick="updateQty(${index}, -1)" class="px-3 py-1 text-[#839466]">-</button>
+                            <span class="px-2 font-bold text-sm">${item.qty}</span>
+                            <button onclick="updateQty(${index}, 1)" class="px-3 py-1 text-[#839466]">+</button>
+                        </div>
+                        <button onclick="removeItem(${index})" class="p-2 text-gray-300 hover:text-red-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+    });
+
+    updateTotals(); // Panggil update totals setelah load data
+}
+
+// 2. Fungsi Hitung Ongkir (Dijalankan otomatis saat input alamat berubah)
+function calculateShipping() {
+    const isDelivery = document.querySelector('input[value="delivery"]').checked;
+    const addressInput = document.getElementById('customer-address');
+    const kmDisplay = document.getElementById('km-display');
+    const distanceInfo = document.getElementById('distance-info');
+    
+    // Syarat: Harus mode Delivery DAN alamat tidak kosong
+    if (isDelivery && addressInput && addressInput.value.trim().length > 3) {
+        const simulatedKm = 5; // Jarak tetap untuk simulasi
+        deliveryFee = simulatedKm * ratePerKm;
+        
+        if (kmDisplay) kmDisplay.innerText = simulatedKm;
+        if (distanceInfo) distanceInfo.classList.remove('hidden');
+    } else {
+        deliveryFee = 0;
+        if (distanceInfo) distanceInfo.classList.add('hidden');
+    }
+    
+    updateTotals(); // Refresh tampilan total harga
+}
+
+// 3. Fungsi Update Semua Tampilan Harga
+function updateTotals() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let subtotal = 0;
+    cart.forEach(item => {
+        subtotal += (item.price * item.qty);
+    });
+
+    const total = subtotal + deliveryFee;
+
+    // Update elemen Subtotal
+    if(document.getElementById('subtotal')) document.getElementById('subtotal').innerText = `Rp ${subtotal.toLocaleString()}`;
+    if(document.getElementById('subtotal-bottom')) document.getElementById('subtotal-bottom').innerText = `Rp ${subtotal.toLocaleString()}`;
+    
+    // Update elemen Ongkir
+    const shippingElem = document.getElementById('shipping-cost');
+    if(shippingElem) {
+        shippingElem.innerText = deliveryFee > 0 ? `Rp ${deliveryFee.toLocaleString()}` : '-';
+    }
+
+    // Update Total Akhir
+    const totalElem = document.getElementById('total-price');
+    if(totalElem) {
+        totalElem.innerText = `Rp ${total.toLocaleString()}`;
+    }
+}
+
+// 4. Fungsi Toggle Tombol Delivery/Takeaway
+function toggleAddress(isDelivery) {
+    const addressSection = document.getElementById('address-section');
+    const deliveryBtn = document.getElementById('btn-delivery');
+    const takeawayBtn = document.getElementById('btn-takeaway');
+    const addressInput = document.getElementById('customer-address');
+
+    if (isDelivery) {
+        addressSection.classList.remove('hidden');
+        deliveryBtn.className = "flex items-center p-4 rounded-full cursor-pointer bg-[#839466] text-white shadow-md border-[#839466]";
+        takeawayBtn.className = "flex items-center p-4 rounded-full border-2 border-[#A65D46] text-[#A65D46] cursor-pointer";
+        
+        // Ambil alamat dari user jika ada
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (user && user.address) addressInput.value = user.address;
+    } else {
+        addressSection.classList.add('hidden');
+        deliveryBtn.className = "flex items-center p-4 rounded-full border-2 border-[#839466] text-[#839466] cursor-pointer";
+        takeawayBtn.className = "flex items-center p-4 rounded-full bg-[#A65D46] text-white shadow-md border-[#A65D46] cursor-pointer";
+        deliveryFee = 0;
+    }
+    
+    calculateShipping();
+}
+function goToPayment() {
+    // Sembunyikan tombol checkout
+    document.getElementById('btn-checkout').classList.add('hidden');
+    
+    // Tampilkan bagian pembayaran dan tombol Apply Order
+    const paymentStep = document.getElementById('payment-step');
+    paymentStep.classList.remove('hidden');
+    
+    // Scroll halus ke arah tombol Apply Order
+    paymentStep.scrollIntoView({ behavior: 'smooth' });
+}
+
+// 5. Fungsi Bantu (Qty & Remove)
+function updateQty(index, change) {
+    let cart = JSON.parse(localStorage.getItem('cart'));
+    cart[index].qty += change;
+    if (cart[index].qty < 1) cart[index].qty = 1;
+    localStorage.setItem('cart', JSON.stringify(cart));
+    loadCart();
+}
+
+function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem('cart'));
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    loadCart();
+}
+function selectPayment(method) {
+    const slider = document.getElementById('payment-slider');
+    const qrisArea = document.getElementById('qris-area');
+    const cashNote = document.getElementById('cash-note');
+    
+    // Pastikan slider muncul saat pertama kali diklik
+    slider.style.opacity = "1";
+
+    if (method === 'cash') {
+        // Gerakkan slider ke kiri (0%)
+        slider.style.transform = "translateX(0%)";
+        
+        // Tampilkan catatan cash, sembunyikan QRIS
+        cashNote.classList.remove('hidden');
+        qrisArea.classList.add('hidden');
+    } else {
+        // Gerakkan slider ke kanan (100% dari lebar slider itu sendiri)
+        slider.style.transform = "translateX(100%)";
+        
+        // Tampilkan QRIS, sembunyikan catatan cash
+        qrisArea.classList.remove('hidden');
+        cashNote.classList.add('hidden');
+    }
+}
+// 1. Ambil Storage Key yang sama dengan purchase.html agar sinkron antar-akun
+function getPurchaseStorageKey() {
+    const currentUser = JSON.parse(localStorage.getItem('currentUser')) || { name: "Stella" };
+    return `orderHistory_${currentUser.name}`;
+}
+
+// 2. Perbarui fungsi processOrder() agar memanggil sistem checkout yang benar
+function processOrder() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (cart.length === 0) {
+        alert("Keranjang belanja Anda kosong!");
+        return;
+    }
+
+    // Hitung subtotal real dari properti .qty
+    const itemsTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const finalTotalPrice = itemsTotal + deliveryFee;
+
+    // Ambil data history lama menggunakan key yang sinkron
+    const storageKey = getPurchaseStorageKey();
+    let orderHistory = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+    // Generate Order ID unik
+    const nextId = orderHistory.length > 0 ? (parseInt(orderHistory[0].id.replace(/[^0-9]/g, '')) + 1).toString() : "1006";
+
+    // Konversi properti item cart agar sesuai dengan kebutuhan pembacaan purchase.html
+    const formattedItems = cart.map(item => ({
+        name: item.name,
+        price: item.price,
+        quantity: item.qty,        // Konversi dari .qty ke .quantity
+        image: item.img || 'menu/logo.png', // Konversi dari .img ke .image
+        rating: 0,
+        review: "",
+        reviewSubmitted: false
+    }));
+
+    // Ambil jenis pengiriman secara dinamis
+    const isDelivery = document.querySelector('input[value="delivery"]').checked;
+    const deliveryMethod = isDelivery ? "Delivery" : "Take Away";
+
+    // Buat object pesanan baru dengan status "shipping" agar masuk ke tab On Shipping
+    const newOrder = {
+        id: "ORD-" + nextId,
+        status: "shipping", 
+        date: getFutureDate(0), // Hari ini
+        items: formattedItems
+    };
+
+    // Masukkan ke baris paling atas (unshift)
+    orderHistory.unshift(newOrder);
+    localStorage.setItem(storageKey, JSON.stringify(orderHistory));
+
+    // Kosongkan keranjang belanja
+    localStorage.removeItem('cart');
+
+    alert("Pesanan Anda berhasil dibuat dan sedang diproses!");
+    
+    // Alihkan langsung ke halaman purchase agar user bisa melihat hasilnya
+    window.location.href = 'purchase.html';
+}
+
+// Fungsi pembantu simulasi tanggal kedatangan
+function getFutureDate(daysInFuture) {
+    const months = ["April", "Mei", "Juni", "Juli"];
+    const date = new Date();
+    date.setDate(date.getDate() + daysInFuture);
+    return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+
+// 6. Inisialisasi Saat Halaman Siap
+document.addEventListener('DOMContentLoaded', () => {
+    loadCart();
+    
+    // Tambahkan Listener agar saat user mengetik alamat, biaya langsung dihitung
+    const addressInput = document.getElementById('customer-address');
+    if (addressInput) {
+        addressInput.addEventListener('input', calculateShipping);
+    }
+
+    // Default ke Delivery
+    toggleAddress(true);
+
+    // Navbar Login/Profile
+    const authSection = document.getElementById('auth-section');
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (currentUser) {
+        const profilePic = currentUser.profilePic || "menu/stella-avatar.png";
+        authSection.innerHTML = `
+            <a href="profile.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #4a3c31;">
+                <img src="${profilePic}" alt="Profile" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                <span style="font-weight: 600;">${currentUser.name}</span>
+            </a>`;
+    }
+});
+// ==========================================
+// TAMBAHAN FUNGSI BARU (JANGAN UBAH CODE LAIN)
+// ==========================================
+
+// 1. Fungsi Pembantu Menghitung Total Belanja dari Array Items Keranjang Belanja
+function calculateTotal(items) {
+    if (!items || !Array.isArray(items)) return 0;
+    return items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+}
+
+// 2. Interceptor Otomatis untuk Melengkapi Data Kasar dari cart.html
+// Fungsi ini otomatis berjalan untuk merapikan data tanpa mengubah script checkout asal
+(function patchOrderHistory() {
+    let history = JSON.parse(localStorage.getItem('orderHistory')) || [];
+    let updated = false;
+
+    history.forEach((order, index) => {
+        // Jika data dari cart.html belum memiliki ID unik bawaan figma
+        if (!order.id) {
+            order.id = (1000 + (history.length - index)).toString();
+            updated = true;
+        }
+        // Jika data dari cart.html belum memiliki status standar filter figma
+        if (order.status === 'Diproses') {
+            order.status = 'Shipping'; // Diarahkan ke tab 'On Shipping' secara otomatis
+            updated = true;
+        }
+        // Jika belum memiliki keterangan tipe ekspedisi pembayaran
+        if (!order.deliveryType) {
+            order.deliveryType = 'Delivery - QRIS';
+            updated = true;
+        }
+        // Jika teks tanggal mentah format ISO (2026-05-17T...) diubah jadi teks figma
+        if (order.date && !order.dateText) {
+            const d = new Date(order.date);
+            const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            order.dateText = `Estimated Arrival on ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+            updated = true;
+        }
+    });
+
+    if (updated) {
+        localStorage.setItem('orderHistory', JSON.stringify(history));
+    }
+})();
+
+</script>
+</body>
+</html>

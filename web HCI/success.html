@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan Berhasil - PawonKoe Tika Kue</title>
+    <link rel="stylesheet" href="product.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #FDF2E9; /* Warna krem sesuai background di gambar */
+        }
+        .success-box {
+            border: 1px solid #543A1A;
+            border-radius: 30px;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+            color: #543A1A;
+        }
+        .success-text {
+            font-family: 'Inter', sans-serif;
+            color: #543A1A;
+        }
+        .footer-links a {
+            font-family: 'Inter', sans-serif;
+            color: #543A1A;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="menu/logo.png" alt="PawonKoe Tika Kue">
+                <span class="brand-name">PawonKoeTikaKue</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="asin.html">Products</a></li>
+                <li><a href="customCake.html">Custom Cake</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="cart.html">🛒 Cart</a></li>
+                <li id="auth-section"><a href="profile.html">👤 Stella</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero-section">
+        <h1 class="font-title">Checkout</h1>
+    </section>
+
+    <main class="flex justify-center items-center py-20 px-6">
+        <div class="success-box bg-white/50 w-full max-w-2xl p-12 text-center shadow-sm">
+            <h2 class="text-5xl font-serif-title border-b-2 border-[#543A1A] inline-block pb-2 mb-8">
+                Pesanan Berhasil!
+            </h2>
+            
+            <div class="success-text space-y-2 text-xl leading-relaxed mb-12">
+                <p>Terima kasih, pesanan kamu telah berhasil diproses.</p>
+                <p>Kami akan segera menyiapkan pesananmu</p>
+                <p>dengan penuh perhatian.</p>
+            </div>
+
+            <div class="flex justify-between items-center text-lg font-semibold">
+                <a href="homepage.html" class="text-[#543A1A] underline decoration-1 underline-offset-4 hover:opacity-70">
+                    Back to home
+                </a>
+                <a href="purchase.html" class="text-[#543A1A] underline decoration-1 underline-offset-4 hover:opacity-70">
+                    Lihat Pesanan
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-links flex justify-center gap-10 py-10">
+        <a href="#">About Us</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Faq</a>
+        <a href="#">Follow Us</a>
+    </footer>
+
+    <script>
+        // Update Navbar Profile jika ada data login
+        const authSection = document.getElementById('auth-section');
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (currentUser) {
+            const profilePic = currentUser.profilePic || "menu/stella-avatar.png";
+            authSection.innerHTML = `
+                <a href="profile.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #4a3c31;">
+                    <img src="${profilePic}" alt="Profile" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                    <span style="font-weight: 600;">${currentUser.name}</span>
+                </a>`;
+        }
+    </script>
+</body>
+</html>

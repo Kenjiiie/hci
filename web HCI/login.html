@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PawonKoe Tika Kue</title>
+    <link rel="stylesheet" href="login.css">    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+
+        <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="logo-container">
+                <img src="menu/logo.png" alt="Logo PawonKoe" class="auth-logo">
+            </div>
+            
+            <h2>Welcome Back!</h2>
+            <p class="subtitle">Please login to your account</p>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" required>
+                        <span class="toggle-password">👁️</span>
+                    </div>
+                    <a href="forgotpass.html" class="forgot-link">Forgot Password?</a>
+                </div>
+                <form id="loginForm">
+                    <button type="submit" class="btn-login">Login</button>
+                </form>
+
+            <p class="footer-text">Belum punya akun? <a href="register.html">Register</a></p>
+        </div>
+    </div>
+    <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert("Login Berhasil!");
+        window.location.href = "dashboard.html"; 
+    });
+    
+document.addEventListener('DOMContentLoaded', function() {
+    const authSection = document.getElementById('auth-section');
+    // Ambil data user dari localStorage
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    if (currentUser) {
+        // Jika data user ditemukan, ganti tombol Login menjadi Profile
+        // Gunakan foto default jika user belum upload foto
+        const profilePic = currentUser.profilePic || "menu/stella-avatar.png";
+        
+        authSection.innerHTML = `
+            <a href="profile.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #4a3c31;">
+                <img src="${profilePic}" alt="Profile" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid #5a6e3a;">
+                <span style="font-weight: 600;">${currentUser.name}</span>
+            </a>
+        `;
+    }
+});
+</script>
+</body>
+</html>

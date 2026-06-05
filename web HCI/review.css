@@ -1,0 +1,179 @@
+
+.review-page-container {
+    background-color: #FDF4ED; /* Warna latar belakang cream muda khas Figma */
+    padding: 40px 20px 80px 20px;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Banner Judul "Reviews" */
+.hero-section {
+    background: url('menu/bg_promo.jpeg') center/cover;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f2e9dc; /* fallback warna */
+}
+
+.hero-section h1 {
+    font-size: 48px;
+    font-family: 'dancing script', cursive;
+    color: #435334;
+}
+
+/* Box Putih Utama Pembungkus Review */
+.review-card-wrapper {
+    background-color: #FAF6F0; /* Putih tulang/cream bersih */
+    border: 1px solid #E6DFD5;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 800px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+/* --------------------------------------------------------------------------
+   TAB NAVIGATION (All Reviews & My Review)
+   -------------------------------------------------------------------------- */
+.tabs-container {
+    display: flex;
+    background-color: #F3ECE3; /* Background luar tab melengkung */
+    border: 1px solid #E2D8CC;
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 30px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #6D5D50;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* State ketika Tab Aktif (Dipilih) */
+.tab-btn.active {
+    background-color: #E6DCD0; /* Warna cream kecokelatan sesuai Figma */
+    color: #4A3C31;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Kontrol Tampilan Konten Tab via JS */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* --------------------------------------------------------------------------
+   KARTU ULASAN (Review Item Card)
+   -------------------------------------------------------------------------- */
+.review-item {
+    position: relative; /* Penting untuk penempatan tag "Review - Produk" */
+    background-color: #FAF6F0;
+    border: 1px solid #EADCC9;
+    border-radius: 12px;
+    padding: 25px 20px 20px 20px;
+    margin-bottom: 20px;
+}
+
+/* Label Kecil di Pojok Kiri Atas (e.g., Review - Pie Buah) */
+.item-product-tag {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    font-size: 0.75rem;
+    color: #9A8A78;
+    font-style: italic;
+}
+
+/* Flexbox Konten Utama di Dalam Card */
+.review-flex {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Foto Profil Pengulas */
+.reviewer-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #D9CBB6;
+}
+
+/* Detail Nama dan Teks */
+.review-details {
+    flex: 1;
+}
+
+.reviewer-name {
+    margin: 0 0 4px 0;
+    font-size: 1.1rem;
+    color: #4A3C31;
+    font-family: 'Playfair Display', serif;
+}
+
+.review-text {
+    margin: 0;
+    color: #6D5D50;
+    font-size: 0.95rem;
+}
+
+/* Bintang Review Berwarna Kuning Emas */
+.review-stars {
+    color: #F2C94C; /* Kuning emas bintang figma */
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   FITUR KHUSUS: MY REVIEW (Halaman Stella)
+   -------------------------------------------------------------------------- */
+.my-review-item {
+    padding-bottom: 60px; /* Ruang ekstra di bawah untuk ID dan tombol */
+}
+
+.my-review-footer {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ID Order (#ORD-1004) */
+.order-id {
+    font-size: 0.8rem;
+    color: #A89B8C;
+}
+
+/* Tombol Rate Item Cokelat Bata/Merah Marun */
+.btn-rate-item {
+    background-color: #A35C4E; /* Warna marun kecokelatan figma */
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-rate-item:hover {
+    background-color: #8D4B3E;
+}

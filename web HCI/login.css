@@ -1,0 +1,138 @@
+:root {
+    --primary-green: #6b7e55; /* Warna hijau dari logo/tombol */
+    --soft-brown: #8d7b68;
+    --text-color: #555;
+    --card-bg: #FFF6EFCF; /* Semi transparan agar estetik */
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+}
+
+.auth-wrapper {
+    /* Gunakan foto background bunga di sini */
+    background: url('menu/bg_login.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.auth-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    backdrop-filter: blur(5px); /* Efek blur pada background di belakang kartu */
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.auth-logo {
+    width: 120px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-family: 'Dancing Script', cursive; /* Gunakan font latin/estetik */
+    color: var(--soft-brown);
+    margin-bottom: 5px;
+    font-size: 28px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-color);
+    margin-bottom: 30px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    font-weight: 600;
+}/* Cari bagian ini di login.css dan tambahkan textarea */
+input[type="text"],
+input[type="email"], 
+input[type="password"],
+input[type="confirm-password"],
+textarea { /* Tambahkan ini */
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background: #FFF6EFCF;
+    font-family: 'Poppins', sans-serif; /* Pastikan font sama */
+    font-size: 14px;
+    resize: none; /* Opsional: agar user tidak bisa menarik ukuran kotak */
+}
+
+/* Tambahkan ini agar textarea tidak terlihat terlalu tinggi jika hanya butuh sedikit alamat */
+textarea {
+    height: 80px; 
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+.forgot-link {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    color: var(--soft-brown);
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-green);
+    color: #FFF6EFCF;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-login:hover {
+    background-color: #566644;
+}
+
+.footer-text {
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--text-color);
+}
+
+.footer-text a {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: bold;
+}

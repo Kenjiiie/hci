@@ -1,0 +1,168 @@
+.track-container {
+            background: #FFF;
+            border: 1px solid #E8E2D7;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .track-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E8E2D7;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #435334;
+        }
+        
+        /* Map Simulation Area */
+        .map-box {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            background-color: #E5E9F2; /* Base map color placeholder */
+            background-image: radial-gradient(#CCD1DC 1.5px, transparent 1.5px), radial-gradient(#CCD1DC 1.5px, #E5E9F2 1.5px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #D2D7E2;
+            margin-bottom: 25px;
+        }
+        
+        /* Garis Tracking Jalan Pintas */
+        .map-road-line {
+            position: absolute;
+            top: 40%;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            border-top: 4px dashed #435334;
+            transform: rotate(5deg);
+            z-index: 1;
+        }
+
+        /* Marker & Label Element figma */
+        .map-pin {
+            position: absolute;
+            z-index: 2;
+            text-align: center;
+        }
+        .pin-shop { top: 25%; left: 10%; }
+        .pin-courier { top: 28%; left: 50%; }
+        .pin-destination { top: 40%; left: 80%; }
+
+        .popup-label {
+            background: #FFF;
+            padding: 6px 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            font-size: 11px;
+            font-weight: 600;
+            color: #435334;
+            border: 1px solid #E8E2D7;
+            white-space: nowrap;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+        .popup-label.courier-label {
+            background: #435334;
+            color: #FFF;
+        }
+
+        .icon-marker {
+            font-size: 24px;
+            display: block;
+        }
+
+        /* Progress Status Timeline */
+        .status-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            background: #FAF8F5;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #E8E2D7;
+            margin-bottom: 25px;
+        }
+        .timeline-line {
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: #DDD;
+            z-index: 1;
+        }
+        .timeline-line-progress {
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            width: 50%; /* Menggambarkan progress sampai status ke 3 */
+            height: 3px;
+            background: #435334;
+            z-index: 2;
+        }
+        .step {
+            text-align: center;
+            z-index: 3;
+            flex: 1;
+        }
+        .step-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #FFF;
+            border: 2px solid #DDD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px auto;
+            font-size: 14px;
+        }
+        .step.active .step-icon {
+            background: #435334;
+            border-color: #435334;
+            color: #FFF;
+        }
+        .step.current .step-icon {
+            background: #609966;
+            border-color: #435334;
+            color: #FFF;
+        }
+        .step-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+        }
+        .step.active .step-title, .step.current .step-title {
+            color: #435334;
+        }
+        .step-time {
+            font-size: 10px;
+            color: #A09383;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* Detail Alamat */
+        .address-section h4 {
+            margin: 0 0 5px 0;
+            color: #435334;
+            font-size: 16px;
+        }
+        .address-section p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }

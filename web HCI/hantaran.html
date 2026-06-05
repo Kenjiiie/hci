@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawonKoeTikaKue - Produk Asin</title>
+    <link rel="stylesheet" href="product.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="menu/logo.png" alt="PawonKoe Tika Kue">
+                <span class="brand-name">PawonKoeTikaKue</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="homepage.html" >Home</a></li>
+                <li><a href="asin.html" class="active">Products</a></li>
+                <li><a href="custom-cake.html">Custom Cake</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="cart.html">🛒 Cart</a></li>
+                <li id="auth-section"><a href="login.html">👤 Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <h1 class="font-title">Our Products</h1>
+    </section>
+
+    <main class="container">
+        <aside class="sidebar">
+            <div class="browse-header">BROWSE CATEGORIES</div>
+            <ul class="category-menu">
+                <li>
+                    <div class="cat-icon"><img src="menu/asin.png" alt="Icon Asin"></div>
+                    <p class="footer-text"><a href="asin.html">Asin</a></p>
+                    <span class="chevron">›</span>
+                </li>
+                <li>
+                    <div class="cat-icon"><img src="menu/manis.png" alt="Icon Manis"></div>
+                    <p class="footer-text"><a href="manis.html">Manis</a></p>
+                    <span class="chevron">›</span>
+                </li>
+                <li class="active">
+                    <div class="cat-icon"><img src="menu/hantaran.png" alt="Icon Hantaran"></div>
+                    <p class="footer-text"><a href="hantaran.html">Hantaran</a></p>
+                    <span class="chevron">›</span>
+                </li>
+                <li>
+                    <div class="cat-icon"><img src="menu/promo.png" alt="Icon Promo"></div>
+                    <p class="footer-text"><a href="promo.html">Promo</a></p>
+                    <span class="chevron">›</span>
+                </li>
+                <li>
+                    <div class="cat-icon"><img src="menu/custome cake.png" alt="Icon Custom Cake"></div>
+                    <p class="footer-text"><a href="customCake.html">Custom Cake</a></p>
+                    <span class="chevron">›</span>
+                </li>
+            </ul>
+
+            <div class="filter-group">
+                <label>PRICE RANGE</label>
+                <p class="filter-subtitle">Rp 2.500 - Rp 100.000</p>
+                <input type="range" class="slider" min="2500" max="100000">
+            </div>
+
+            <div class="filter-group">
+                <label>SORT BY:</label>
+                <select class="custom-select">
+                    <option>Popularity</option>
+                </select>
+            </div>
+        </aside>
+
+        <section class="content">
+            <nav class="breadcrumb">Home &gt; Products &gt; Kue Tradisional</nav>
+            
+            <div class="header-row">
+                <h1>Kue Tradisional</h1>
+                <div class="sort-header">
+                    <span>Sort by:</span>
+                    <select>
+                        <option>Popularity</option>
+                    </select>
+                </div>
+            </div>
+            <p class="results-count">9 results</p>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="menu/wajik.png" alt="Wajik dan tetel gula merah">
+                        <span class="heart-icon">❤</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Wajik dan tetel gula merah</h3>
+                        <p class="stock">Tersisa 20 porsi</p>
+                        <div class="price-row">
+                            <span class="price">Rp 2.500</span>
+                            <button class="btn-buy" onclick="addToCart('Wajik dan Tetel Gula Merah', 2250, 'pie buah.jpeg')">Buy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="menu/wajik.jpeg" alt="wajik dan tetel pandan">
+                        <span class="heart-icon">❤</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Wajik dan tetel pandan</h3>
+                        <p class="stock">Tersisa 15 porsi</p>
+                        <div class="price-row">
+                            <span class="price">Rp 2.500</span>
+                            <button class="btn-buy" onclick="addToCart('Wajik dan Tetel Pandan', 2500, 'wajik.jpeg')">Buy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="menu/wajik,tetel.png" alt="wajik dan tetel santan">
+                        <span class="heart-icon">❤</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Wajik dan tetel santan</h3>
+                        <p class="stock">Tersisa 15 porsi</p>
+                        <div class="price-row">
+                            <span class="price">Rp 2.500</span>
+                            <button class="btn-buy" onclick="addToCart('Wajik dan Tetel Santan', 2500, 'wajik,tetel.png')">Buy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="menu/wajik,pink.png" alt="wajik dan tetel stroberi">
+                        <span class="heart-icon">❤</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Wajik dan tetel stroberi</h3>
+                        <p class="stock">Tersisa 10 porsi</p>
+                        <div class="price-row">
+                            <span class="price">Rp 2.500</span>
+                            <button class="btn-buy" onclick="addToCart('Wajik dan Tetel Stroberi', 2500, 'wajik,pink.png')">Buy</button>
+                        </div>
+                    </div>
+                </div>
+        </section>
+    </main>
+
+    <footer class="footer-simple">
+        <a href="#">About Us</a>
+        <a href="#">Contact Us</a>
+        <a href="#">FaQ</a>
+        <a href="#">Follow Us</a>
+    </footer>
+<script>
+    
+document.addEventListener('DOMContentLoaded', function() {
+    const authSection = document.getElementById('auth-section');
+    // Ambil data user dari localStorage
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    if (currentUser) {
+        // Jika data user ditemukan, ganti tombol Login menjadi Profile
+        // Gunakan foto default jika user belum upload foto
+        const profilePic = currentUser.profilePic || "menu/stella-avatar.png";
+        
+        authSection.innerHTML = `
+            <a href="profile.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #4a3c31;">
+                <img src="${profilePic}" alt="Profile" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid #5a6e3a;">
+                <span style="font-weight: 600;">${currentUser.name}</span>
+            </a>
+        `;
+    }
+});
+function syncGlobalNavbar() {
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (user) {
+        // Cari elemen foto profil kecil di navbar
+        const navAvatar = document.querySelector('.mini-avatar');
+        const authSection = document.getElementById('auth-section');
+
+        if (navAvatar) navAvatar.src = user.profilePic;
+        
+        // Opsional: Ganti teks "Login" menjadi nama user
+        if (authSection) {
+            authSection.innerHTML = `<a href="profile.html"><img src="${user.profilePic}" class="mini-avatar"> ${user.name}</a>`;
+        }
+    }
+}
+
+// Jalankan setiap kali halaman dimuat
+document.addEventListener('DOMContentLoaded', syncGlobalNavbar);
+function addToCart(name, price, img) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let found = cart.find(item => item.name === name);
+
+    if (found) {
+        found.qty += 1;
+    } else {
+         cart.push({ name, price, img, qty: 1 });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(name + " berhasil masuk keranjang!");
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const authSection = document.getElementById('auth-section');
+    // Ambil data user dari localStorage
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    if (currentUser) {
+        // Jika data user ditemukan, ganti tombol Login menjadi Profile
+        // Gunakan foto default jika user belum upload foto
+        const profilePic = currentUser.profilePic || "menu/stella-avatar.png";
+        
+        authSection.innerHTML = `
+            <a href="profile.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #4a3c31;">
+                <img src="${profilePic}" alt="Profile" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid #5a6e3a;">
+                <span style="font-weight: 600;">${currentUser.name}</span>
+            </a>
+        `;
+    }
+});
+</script>
+</body>
+</html>

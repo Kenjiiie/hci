@@ -1,0 +1,227 @@
+:root {
+    --primary-green: #5a6e3a;
+    --bg-cream: #f9f5f0;
+    --text-brown: #4a3c31;
+    --accent-red: #8b322c;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-brown);
+}
+
+/* Navbar Style */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: white;
+}
+
+.brand-name { font-family: 'Dancing Script', cursive; font-size: 1.5rem; margin-left: 10px; }
+
+.nav-links { list-style: none; display: flex; gap: 25px; align-items: center; }
+
+.nav-links a { text-decoration: none; color: var(--text-brown); font-weight: 500; }
+
+.mini-avatar { width: 30px; border-radius: 50%; vertical-align: middle; margin-right: 5px; }
+
+/* Profile Hero */
+.profile-hero {
+    background-image: url('menu/banner-flower.jpg'); /* Ganti dengan banner bunga di design Anda */
+    background-size: cover;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.my-account-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: var(--text-brown);
+}
+
+/* Layout Container */
+.profile-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 30px auto;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+/* Sidebar */
+.sidebar { width: 250px; text-align: center; }
+
+.main-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+
+.btn-settings {
+    background: var(--accent-red);
+    color: white;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.sidebar-menu { display: flex; flex-direction: column; }
+
+.menu-item {
+    text-decoration: none;
+    color: var(--text-brown);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+}
+
+.menu-item.active { background: #f0e6d6; font-weight: bold; }
+
+/* Main Content Area */
+.content-area {
+    flex: 1;
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.content-header h2 { color: var(--primary-green); font-family: 'Playfair Display', serif; font-size: 2rem; margin: 0; }
+
+.profile-flex { display: flex; gap: 50px; margin-top: 30px; }
+
+.profile-form { flex: 2; }
+
+.form-group { display: flex; align-items: center; margin-bottom: 20px; }
+
+.form-group label { width: 100px; font-weight: 500; }
+
+.form-group input, .form-group textarea {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 1rem;
+}
+
+.btn-save {
+    background: var(--primary-green);
+    color: white;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Avatar Section */
+.avatar-upload { flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+
+.upload-preview { width: 150px; border-radius: 50%; }
+
+.btn-select-image {
+    background: var(--primary-green);
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    opacity: 0.8;
+}
+
+.upload-note { font-size: 0.8rem; color: #888; }
+
+/* Footer */
+footer { text-align: center; padding: 40px; background: #f5ede3; margin-top: 50px; }
+
+.footer-links a { margin: 0 15px; text-decoration: none; color: var(--text-brown); }
+
+.logo {
+    display: flex;
+    align-items: center; /* Membuat logo dan teks sejajar vertikal */
+    gap: 12px; /* Jarak antara gambar logo dan tulisan */
+}
+
+.logo img {
+    height: 45px; /* Sesuaikan dengan ukuran di Figma */
+    width: auto;
+}
+
+.brand-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px; /* Sesuaikan ukuran agar pas di navbar */
+    color:#543A1A; 
+    font-weight: 600;
+    white-space: nowrap; /* Agar teks tidak turun ke bawah */
+}
+/* Pastikan navbar tetap rapi */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: #F9F3EE; 
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px; /* Jarak antar menu */
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #435334; /* Warna hijau tua khas brand */
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Indikator aktif pada menu Home */
+.nav-links a.active {
+    border-bottom: 2px solid #6B8E4E;
+    padding-bottom: 5px;
+}
+/* Hero Banner Styling */
+.hero-section {
+    background: url('menu/bg_promo.jpeg') center/cover;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f2e9dc; /* fallback warna */
+}
+
+.hero-section h1 {
+    font-size: 48px;
+    font-family: 'dancing script', cursive;
+    color: #435334;
+}
+.btn-logout-form {
+    /* Mengikuti tinggi dan spesifikasi font tombol Save */
+    padding: 10px 20px; 
+    border-radius: 8px; /* Sesuaikan dengan border-radius .btn-save milikmu */
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    
+    /* Warna tema merah maroon PawonKoe */
+    background-color: #8B3222;
+    color: white;
+    border: none;
+    text-align: center;
+}
+
+.btn-logout-form:hover {
+    background-color: #6F2417;
+}

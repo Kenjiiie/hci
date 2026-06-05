@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favourites - PawonKoe Tika Kue</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="favorite.css">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="purchase.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="menu/logo.png" alt="PawonKoe Tika Kue">
+                <span class="brand-name">PawonKoeTikaKue</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="asin.html">Products</a></li>
+                <li><a href="customCake.html">Custom Cake</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="cart.html">🛒 Cart</a></li>
+                <li id=\"auth-section\"><a href="profile.html">👤 Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="profile-container">
+        <aside class="sidebar">
+            <div class="user-info">
+                <img src="menu/stella-avatar.png" alt="User" class="main-avatar" id="sidebar-avatar">
+                <h3 id="sidebar-name">Loading...</h3>
+            </div>
+            <nav class="sidebar-menu">
+                <button class="btn-settings" type="button">SETTINGS</button>
+                <a href="profile.html" class="menu-item">👤 My Account <span>&rsaquo;</span></a>
+                <a href="purchase.html" class="menu-item">📦 My Purchase <span>&rsaquo;</span></a>
+                <a href="favourites.html" class="menu-item active">❤️ My Favourites <span>&rsaquo;</span></a>
+            </nav>
+        </aside>
+
+        <section class="profile-content">
+            <h2 class="content-title">My Favourites Products</h2>
+            
+            <div class="favourites-grid" id="favourites-container">
+                </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserProfile();
+            loadUserFavourites();
+        });
+
+        // 1. Ambil nama kunci lokal dinamis untuk pencocokan akun login
+        function getActiveUserKey(prefix) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) return null;
+            return `${prefix}_${currentUser.name}`;
+        }
+
+        function loadUserProfile() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user) {
+                if(document.getElementById('sidebar-name')) document.getElementById('sidebar-name').innerText = user.name;
+                if(document.getElementById('sidebar-avatar')) document.getElementById('sidebar-avatar').src = user.profilePic || "menu/stella-avatar.png";
+                
+                // Sinkronisasi komponen navbar atas
+                const authSection = document.getElementById('auth-section');
+                if (authSection) {
+                    authSection.innerHTML = `
+                        <a href="profile.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #435334;">
+                            <img src="${user.profilePic || 'menu/stella-avatar.png'}" alt="Profile" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid #5a6e3a;">
+                            <span style="font-weight: 600;">${user.name}</span>
+                        </a>
+                    `;
+                }
+            } else {
+                // Jika tidak login, tendang ke login
+                alert("Silahkan login terlebih dahulu.");
+                window.location.href = 'login.html';
+            }
+        }
+
+        // 2. Tampilkan daftar item favorit sesuai akun login
+        function loadUserFavourites() {
+            const container = document.getElementById('favourites-container');
+            if (!container) return;
+
+            const storageKey = getActiveUserKey('favorites');
+            if (!storageKey) return;
+
+            let favItems = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+            // BUAT DATA DUMMY OTOMATIS jika data akun baru ini masih kosong (untuk keperluan demo/testing)
+            if (favItems.length === 0 && JSON.parse(localStorage.getItem('currentUser'))?.name === "Stella") {
+                favItems = [
+                    { name: "Lumpia Goreng", price: 10000, image: "menu/logo.png" },
+                    { name: "Lemper Spesial", price: 7500, image: "menu/logo.png" },
+                    { name: "Pie Buah Manis", price: 9000, image: "menu/logo.png" }
+                ];
+                localStorage.setItem(storageKey, JSON.stringify(favItems));
+            }
+
+            if (favItems.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; color: #a09383; margin: 50px auto; font-family: 'Poppins', sans-serif;">
+                        <p style="font-size: 18px; font-weight: 600;">Belum ada produk favorit</p>
+                        <p style="font-size: 14px;">Klik tanda hati ❤️ di halaman produk untuk menambahkan produk kesukaanmu.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = favItems.map((item, index) => `
+                <div class="fav-card">
+                    <span class="heart-icon" onclick="removeThisFavourite('${item.name}')">❤️</span>
+                    <img src="${item.image || 'menu/logo.png'}" style="width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; border: 1px solid #F3EFE9;">
+                    <h4 style="margin: 5px 0; color: #435334; font-size: 15px; font-weight: 600;">${item.name}</h4>
+                    <div style="font-weight: bold; color: #8B3222; font-size: 14px; margin-top: 4px;">Rp ${item.price.toLocaleString('id-ID')}</div>
+                    <button class="btn-add-cart-fav" onclick="addFavToCart('${item.name}', ${item.price})">Add To Cart</button>
+                </div>
+            `).join('');
+        }
+
+        // 3. Fungsi menghapus item dari list favorit
+        function removeThisFavourite(itemName) {
+            const storageKey = getActiveUserKey('favorites');
+            if (!storageKey) return;
+
+            let favItems = JSON.parse(localStorage.getItem(storageKey)) || [];
+            favItems = favItems.filter(item => item.name !== itemName);
+
+            localStorage.setItem(storageKey, JSON.stringify(favItems));
+            // Segarkan tampilan secara instan
+            loadUserFavourites();
+        }
+
+        // 4. Fungsi memindahkan item favorit ke dalam keranjang (Cart)
+        function addFavToCart(itemName, itemPrice) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingIndex = cart.findIndex(item => item.name === itemName);
+
+            if (existingIndex !== -1) {
+                // Jika sudah ada di cart, tambahkan qty nya (menggunakan format .qty sesuai file cart.html kamu)
+                cart[existingIndex].qty += 1;
+            } else {
+                // Jika belum ada, push data baru dengan properti .qty dan .img agar terbaca di cart.html
+                cart.push({
+                    name: itemName,
+                    price: itemPrice,
+                    qty: 1,
+                    img: "menu/logo.png"
+                });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`Berhasil menambahkan ${itemName} ke keranjang belanja!`);
+        }
+    </script>
+</body>
+</html>
